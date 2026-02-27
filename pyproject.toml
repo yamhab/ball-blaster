@@ -1,0 +1,9 @@
+[project]
+name = "ball-blaster"
+version = "0.1.0"
+description = "Calculate the distance and height of a cannonball's trajectory, given its scenario, speed, and angle upon shooting it"
+readme = "README.md"
+license-files = ["LICENSE.md"]
+
+[project.scripts]
+ball-blaster = "ball_blaster.__main__:main"
