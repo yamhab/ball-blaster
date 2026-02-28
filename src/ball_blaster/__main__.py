@@ -1,76 +1,91 @@
 import math
 
+HELP_MESSAGE = """
+  ▄▄▄▄    ▄▄▄       ██▓     ██▓         ▄▄▄▄     ██▓    ▄▄▄       ██████ ▄▄▄█████▓ ▓█████ ██▀███
+ ▓█████▄ ▒████▄    ▓██▒    ▓██▒        ▓█████▄  ▓██▒   ▒████▄   ▒██    ▒ ▓  ██▒ ▓▒ ▓█   ▀▓██ ▒ ██▒
+ ▒██▒ ▄██▒██  ▀█▄  ▒██░    ▒██░        ▒██▒ ▄██ ▒██░   ▒██  ▀█▄ ░ ▓██▄   ▒ ▓██░ ▒░ ▒███  ▓██ ░▄█ ▒
+ ▒██░█▀  ░██▄▄▄▄██ ▒██░    ▒██░        ▒██░█▀   ▒██░   ░██▄▄▄▄██  ▒   ██▒░ ▓██▓ ░  ▒▓█  ▄▒██▀▀█▄
+▒░▓█  ▀█▓▒▓█   ▓██▒░██████▒░██████    ▒░▓█  ▀█▓▒░██████▒▓█   ▓██▒██████▒▒  ▒██▒ ░ ▒░▒████░██▓ ▒██▒
+░░▒▓███▀▒░▒▒   ▓▒█░░ ▒░▓  ░░ ▒░▓      ░░▒▓███▀▒░░ ▒░▓  ░▒▒   ▓▒█▒ ▒▓▒ ▒ ░  ▒ ░░   ░░░ ▒░ ░ ▒▓ ░▒▓░
+░▒░▒   ░ ░ ░   ▒▒ ░░ ░ ▒  ░░ ░ ▒      ░▒░▒   ░ ░░ ░ ▒  ░ ░   ▒▒ ░ ░▒  ░ ░    ░    ░ ░ ░    ░▒ ░ ▒
+  ░    ░   ░   ▒     ░ ░     ░ ░        ░    ░    ░ ░    ░   ▒  ░  ░  ░    ░          ░    ░░   ░
+░ ░            ░  ░    ░  ░    ░      ░ ░      ░    ░        ░        ░           ░   ░     ░
+
+Aggrandize the overall amount of suffering tainting our macrocosm under the aegis of Blasting the Ball™ provided a certain:
+#1. velocity and height
+#2. velocity and angle
+#3. velocity, angle, and height"""
+EARTH_GRAVITY = -9.81
+
 
 def main():
-    print("""ball blaster units: meters, seconds, degrees
-scenario 1: shoot horizontally into water
-scenario 2: shoot at angle to enemy at same level
-scenario 3: shoot at angle to enemy at lower level""")
+    print(HELP_MESSAGE)
 
-    while True:
+    prompt = "y"
+    while prompt != "n":
+        prompt = loop(prompt)
+
+
+def loop(prompt):
+    """Determine whether to continue with the main loop or not.
+
+    While checking for and reporting any errors, go through the process
+    of determining the distance the ball will go, print it, and input
+    whether the user would like to continue or not from standard input.
+    """
+
+    if prompt == "y":
         try:
-            loop_logic()
+            print("Ball distance (m): ", distance())
         except ValueError:
-            print("holy goofy ahh input gng")
+            print("Error detected in provided input!")
 
-        match input("wanna keep going (y/n)?? "):
-            case "y":
-                continue
-            case "n":
-                break
-            case _:
-                raise ValueError
+    return input("Retry (y/n)? ").lower()
 
 
-def loop_logic():
-    match input("\nblaster scenario?? "):
+def distance():
+    """Get the scenario from the user and return the ball's distance.
+
+    Input the scenario number from standard input, decide on the
+    appropriate set of variables to ask from the user, and then compute
+    and return the ball's horizontal distance.
+    """
+
+    match input("\nScenario (#): "):
         case "1":
-            scenario_1()
+            return calculate(velocity(), height(), 0)
         case "2":
-            scenario_2()
+            return calculate(velocity(), 0, angle())
         case "3":
-            scenario_3()
+            return calculate(velocity(), height(), angle())
         case _:
             raise ValueError
 
 
-def scenario_1():
-    v = input_velocity()
-    h = input_height()
+def calculate(v, h, a):
+    """Determine and return the ball's distance given some variables.
 
-    t = math.sqrt(h / -4.905)
-    d = v * t
-
-    print("ball distance:", d)
-
-
-def scenario_2():
-    v = input_velocity()
-    a = input_angle()
+    Find out the horizontal distance the ball goes using its velocity
+    and the blaster's height and angle using a bunch of elementary
+    physics magic.
+    """
 
     vx = v * math.cos(a)
     vy = v * math.sin(a)
-    t = vy / 4.905
+    t = (-vy - math.sqrt(vy**2 + 2 * EARTH_GRAVITY * h)) / EARTH_GRAVITY
     dx = vx * t
 
-    print("ball distance:", dx)
+    return dx
 
 
-def scenario_3():
-    v = input_velocity()
-    a = input_angle()
-    h = input_height()
+def velocity():
+    """Get the ball's velocity from the user.
 
-    vx = v * math.cos(a)
-    vy = v * math.sin(a)
-    t = (-vy - math.sqrt(vy**2 - 19.62 * h)) / -9.81
-    dx = vx * t
+    Input the velocity of the ball being blasted in meters per second
+    from standard input, check for any issues, and then return it.
+    """
 
-    print("ball distance:", dx)
-
-
-def input_velocity():
-    v = float(input("ball velocity?? "))
+    v = float(input("Ball velocity (m/s): "))
 
     if v <= 0:
         raise ValueError
@@ -78,8 +93,15 @@ def input_velocity():
     return v
 
 
-def input_height():
-    h = -float(input("blaster height?? "))
+def height():
+    """Get the blaster's height from the user.
+
+    Input the height of the blaster in meters relative to either the
+    water or an enemy ship from standard input, check for any issues,
+    and then return it.
+    """
+
+    h = -float(input("Blaster height (m): "))
 
     if h > 0:
         raise ValueError
@@ -87,8 +109,15 @@ def input_height():
     return h
 
 
-def input_angle():
-    a = float(input("blaster angle?? ")) % 360
+def angle():
+    """Get the blaster's angle from the user.
+
+    Input the angle of the blaster in degrees from standard input, check
+    for and try to correct any issues, and then return the final angle
+    in radians.
+    """
+
+    a = float(input("Blaster angle (°): ")) % 360
     if a < 0:
         a + 360
 
