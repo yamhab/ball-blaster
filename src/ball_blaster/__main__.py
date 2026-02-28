@@ -14,7 +14,8 @@ HELP_MESSAGE = """
 Aggrandize the overall amount of suffering tainting our macrocosm under the aegis of Blasting the Ball™ provided a certain:
 #1. velocity and height
 #2. velocity and angle
-#3. velocity, angle, and height"""
+#3. velocity, angle, and height
+#4. velocity, angle, height, and gravity"""
 EARTH_GRAVITY = -9.81
 
 
@@ -53,29 +54,31 @@ def distance():
 
     match input("\nScenario (#): "):
         case "1":
-            return calculate(velocity(), height(), 0)
+            return calculate(velocity(), height(), 0, EARTH_GRAVITY)
         case "2":
-            return calculate(velocity(), 0, angle())
+            return calculate(velocity(), 0, angle(), EARTH_GRAVITY)
         case "3":
-            return calculate(velocity(), height(), angle())
+            return calculate(velocity(), height(), angle(), EARTH_GRAVITY)
+        case "4":
+            return calculate(velocity(), height(), angle(), gravity())
         case _:
             raise ValueError
 
 
-def calculate(v, h, a):
+def calculate(v, h, a, g):
     """Determine and return the ball's distance given some variables.
 
-    Find out the horizontal distance the ball goes using its velocity
-    and the blaster's height and angle using a bunch of elementary
-    physics magic.
+    Find out the horizontal distance the ball goes using its velocity,
+    the blaster's height and angle, and the inhabited celestial body's
+    gravity using a bunch of elementary physics magic.
     """
 
     vx = v * math.cos(a)
     vy = v * math.sin(a)
-    t = (-vy - math.sqrt(vy**2 + 2 * EARTH_GRAVITY * h)) / EARTH_GRAVITY
-    dx = vx * t
+    t = (-vy - math.sqrt(vy**2 + 2 * g * -h)) / g
+    d = vx * t
 
-    return dx
+    return d
 
 
 def velocity():
@@ -101,9 +104,9 @@ def height():
     and then return it.
     """
 
-    h = -float(input("Blaster height (m): "))
+    h = float(input("Blaster height (m): "))
 
-    if h > 0:
+    if h < 0:
         raise ValueError
 
     return h
@@ -125,6 +128,22 @@ def angle():
         raise ValueError
 
     return math.radians(a)
+
+
+def gravity():
+    """Get the surface gravity from the user.
+
+    Input the gravity of the inhabited celestial body in meters per
+    second squared from standard input, check for any issues, and then
+    return it.
+    """
+
+    g = float(input("Surface gravity (m/s²): "))
+
+    if g >= 0:
+        raise ValueError
+
+    return g
 
 
 if __name__ == "__main__":
