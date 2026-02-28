@@ -1,6 +1,6 @@
 import math
 
-HELP_MESSAGE = """
+START_MESSAGE = """
   ▄▄▄▄    ▄▄▄       ██▓     ██▓         ▄▄▄▄     ██▓    ▄▄▄       ██████ ▄▄▄█████▓ ▓█████ ██▀███
  ▓█████▄ ▒████▄    ▓██▒    ▓██▒        ▓█████▄  ▓██▒   ▒████▄   ▒██    ▒ ▓  ██▒ ▓▒ ▓█   ▀▓██ ▒ ██▒
  ▒██▒ ▄██▒██  ▀█▄  ▒██░    ▒██░        ▒██▒ ▄██ ▒██░   ▒██  ▀█▄ ░ ▓██▄   ▒ ▓██░ ▒░ ▒███  ▓██ ░▄█ ▒
@@ -11,20 +11,23 @@ HELP_MESSAGE = """
   ░    ░   ░   ▒     ░ ░     ░ ░        ░    ░    ░ ░    ░   ▒  ░  ░  ░    ░          ░    ░░   ░
 ░ ░            ░  ░    ░  ░    ░      ░ ░      ░    ░        ░        ░           ░   ░     ░
 
-Aggrandize the overall amount of suffering tainting our macrocosm under the aegis of Blasting the Ball™ provided a certain:
+Aggrandize the overall amount of suffering tainting our macrocosm under the aegis of Blasting a Ball™ provided a certain:
 #1. velocity and height
 #2. velocity and angle
 #3. velocity, angle, and height
 #4. velocity, angle, height, and gravity"""
+END_MESSAGE = "\nWe hope you thoroughly enjoyed our signature Ball Blasting™ experience. Please come back soon!"
 EARTH_GRAVITY = -9.81
 
 
 def main():
-    print(HELP_MESSAGE)
+    print(START_MESSAGE)
 
     prompt = "y"
     while prompt != "n":
         prompt = loop(prompt)
+
+    print(END_MESSAGE)
 
 
 def loop(prompt):
