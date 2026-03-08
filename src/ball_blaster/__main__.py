@@ -33,9 +33,9 @@ def main():
 def loop(prompt):
     """Determine whether to continue with the main loop or not.
 
-    While checking for and reporting any errors, go through the process
-    of determining the distance the ball will go, print it, and input
-    whether the user would like to continue or not from standard input.
+    While checking for and reporting any errors, go through the process of
+    determining the distance the ball will go, print it, and input whether the
+    user would like to continue or not from standard input.
     """
 
     if prompt == "y":
@@ -50,9 +50,9 @@ def loop(prompt):
 def distance():
     """Get the scenario from the user and return the ball's distance.
 
-    Input the scenario number from standard input, decide on the
-    appropriate set of variables to ask from the user, and then compute
-    and return the ball's horizontal distance.
+    Input the scenario number from standard input, decide on the appropriate set
+    of variables to ask from the user, and then compute and return the ball's
+    horizontal distance.
     """
 
     match input("\nScenario (#): "):
@@ -71,9 +71,9 @@ def distance():
 def calculate(v, h, a, g):
     """Determine and return the ball's distance given some variables.
 
-    Find out the horizontal distance the ball goes using its velocity,
-    the blaster's height and angle, and the inhabited celestial body's
-    gravity using a bunch of elementary physics magic.
+    Find out the horizontal distance the ball goes using its velocity, the
+    blaster's height and angle, and the inhabited celestial body's gravity
+    using a bunch of elementary physics magic.
     """
 
     vx = v * math.cos(a)
@@ -87,8 +87,8 @@ def calculate(v, h, a, g):
 def velocity():
     """Get the ball's velocity from the user.
 
-    Input the velocity of the ball being blasted in meters per second
-    from standard input, check for any issues, and then return it.
+    Input the velocity of the ball being blasted in meters per second from
+    standard input, check for any issues, and then return it.
     """
 
     v = float(input("Ball velocity (m/s): "))
@@ -102,9 +102,8 @@ def velocity():
 def height():
     """Get the blaster's height from the user.
 
-    Input the height of the blaster in meters relative to either the
-    water or an enemy ship from standard input, check for any issues,
-    and then return it.
+    Input the height of the blaster in meters relative to either the water or an
+    enemy ship from standard input, check for any issues, and then return it.
     """
 
     h = float(input("Blaster height (m): "))
@@ -118,9 +117,8 @@ def height():
 def angle():
     """Get the blaster's angle from the user.
 
-    Input the angle of the blaster in degrees from standard input, check
-    for and try to correct any issues, and then return the final angle
-    in radians.
+    Input the angle of the blaster in degrees from standard input, check for and
+    try to correct any issues, and then return the final angle in radians.
     """
 
     a = float(input("Blaster angle (°): ")) % 360
@@ -136,9 +134,8 @@ def angle():
 def gravity():
     """Get the surface gravity from the user.
 
-    Input the gravity of the inhabited celestial body in meters per
-    second squared from standard input, check for any issues, and then
-    return it.
+    Input the gravity of the inhabited celestial body in meters per second
+    squared from standard input, check for any issues, and then return it.
     """
 
     g = float(input("Surface gravity (m/s²): "))
