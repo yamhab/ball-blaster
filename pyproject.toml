@@ -3,6 +3,7 @@ name = "ball-blaster"
 version = "0.1.0"
 description = "Calculate the horizontal distance of a ball's trajectory, given its velocity, the blaster's height and angle, and the inhabited celestial body's surface gravity"
 readme = "README.md"
+requires-python = ">=3.14"
 license-files = ["LICENSE.md"]
 
 [project.scripts]
